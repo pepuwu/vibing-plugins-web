@@ -1,0 +1,106 @@
+*, ::before, ::after { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html { --hex: #D4A62A; --on: #14110a; scroll-snap-type: y mandatory; scrollbar-width: none; background: var(--hex); }
+html::-webkit-scrollbar { display: none; }
+html.tapado { overflow: hidden; }
+body { margin: 0; font: 600 17px/1.35 Anybody, Impact, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, p, ol, ul { margin: 0; padding: 0; } ol, ul { list-style: none; } img { display: block; }
+button, a { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+/* Una pantalla de scroll por plugin; lo que se ve queda fijo */
+#pista { position: relative; }
+#pista > i { display: block; height: 100vh; height: 100svh; scroll-snap-align: start; }
+#pista > i:last-child { height: 100lvh; } /* con la barra del celular escondida, el último también llega */
+#escena { position: sticky; top: 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; overflow: hidden; z-index: 1; }
+
+/* Cada panel es una ventana de color. Lo de adentro se mueve al revés, a su velocidad */
+.panel { position: absolute; inset: 0 -1px 0 0; overflow: hidden; background: var(--hex); color: var(--on); will-change: transform; }
+.fijo { position: absolute; inset: 0; will-change: transform; }
+.arriba { position: absolute; inset: 14px 44px auto; display: flex; justify-content: space-between; align-items: center; font-size: 19px; font-weight: 800; }
+.nombre { position: absolute; left: 44px; right: 45px; top: 72px; height: 28vh; display: flex; align-items: flex-end; will-change: transform; }
+.enorme, .nombre span { font-weight: 900; text-transform: uppercase; white-space: nowrap; line-height: .74; }
+.nombre span { width: 100%; font-size: 34vh; height: .74em; }
+.texto { position: absolute; left: 44px; bottom: 26px; width: 316px; display: grid; gap: 16px; }
+.linea { font-size: 30px; line-height: 1.08; font-weight: 800; letter-spacing: -.01em; }
+.frase { font-size: 19px; text-wrap: balance; }
+.bajar { min-height: 68px; padding: 0 16px; display: grid; place-items: center; text-align: center; text-decoration: none; background: var(--on); color: var(--hex); font-size: 20px; font-weight: 800; transition: transform .12s; }
+.bajar:hover { transform: scale(1.03); } .bajar:active { transform: scale(.97); }
+.req, .enlaces { font-size: 14px; }
+.enlaces { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: -8px; font-stretch: 88%; }
+.enlaces button { min-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.enlaces button:hover { text-decoration-thickness: 2px; }
+.idiomas { display: flex; } .idiomas button { min-width: 44px; min-height: 44px; }
+.idiomas [aria-pressed=true], .sistemas [aria-pressed=true] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+nav { position: absolute; right: 44px; bottom: 26px; width: 124px; display: grid; }
+nav button { min-height: 44px; text-align: left; font-size: 19px; }
+nav button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+nav [aria-current] { font-weight: 900; text-decoration: underline; text-decoration-thickness: 4px !important; text-underline-offset: 5px; }
+
+#capturas { position: absolute; left: 392px; right: 200px; bottom: 34px; top: 72px; pointer-events: none; display: grid; place-items: end center; }
+#capturas img { grid-area: 1 / 1; width: min(100%, calc(62vh * var(--r))); height: auto; aspect-ratio: var(--r); box-shadow: 0 30px 60px -12px #0008, 0 4px 10px #0004; will-change: transform; }
+
+/* ---------- Instalar y Créditos suben sobre todo, con los colores del plugin invertidos ---------- */
+dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 44px 44px 34px; background: var(--on); color: var(--hex); overflow-y: auto; overscroll-behavior: contain; }
+dialog::backdrop { background: none; }
+dialog[open] { display: grid; gap: 34px; animation: subir .55s cubic-bezier(.2, .9, .2, 1); }
+.sin-js { padding: 40px; font-size: 24px; color: #14110a; } .sin-js p { margin-bottom: 24px; }
+@keyframes subir { from { transform: translateY(100%); } }
+.cerrar { position: fixed; top: 22px; right: 36px; width: 52px; height: 52px; display: grid; place-items: center; background: var(--on); z-index: 1; }
+.cerrar:hover { background: var(--hex); color: var(--on); }
+.enorme { font-size: 25vh; height: .74em; margin-right: 76px; }
+#v-install { grid-template-rows: auto auto 1fr auto; }
+.aviso { background: var(--hex); color: var(--on); padding: 22px 28px; font-size: clamp(24px, 3vw, 44px); line-height: 1.1; font-weight: 800; text-wrap: balance; }
+ol { counter-reset: s; display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 44px; }
+ol li { counter-increment: s; font-size: clamp(21px, 2.1vw, 34px); line-height: 1.2; text-wrap: pretty; }
+ol li::before { content: counter(s); display: block; font-size: clamp(76px, 15vh, 150px); line-height: 1; font-weight: 900; font-stretch: 150%; }
+.sistemas { display: flex; gap: 26px; } .sistemas button { min-height: 44px; font-size: 21px; font-weight: 800; }
+#v-credits { align-content: start; } #v-credits .enorme { font-size: 17vh; }
+#bibliotecas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 44px; font-size: 15px; line-height: 1.35; font-weight: 500; }
+#bibliotecas h3 { margin: 0 0 8px; font-size: 21px; font-weight: 800; }
+#bibliotecas li { padding: 5px 0; } #bibliotecas a { text-underline-offset: 3px; text-decoration-thickness: 1px; } #bibliotecas li > a:first-child { font-weight: 800; }
+
+@media (max-width: 1150px) and (min-aspect-ratio: 9/10) { .texto { width: 270px; } #capturas { left: 338px; right: 184px; } .linea { font-size: 26px; } .bajar { font-size: 17px; } .req { font-size: 13px; font-stretch: 85%; } }
+@media (max-width: 760px) and (max-aspect-ratio: 1/1), (max-width: 1100px) and (max-aspect-ratio: 9/10) {
+  html { --t: 166px; --h: min(268px, 32vh); }
+  .arriba { inset: 8px 18px auto; font-size: 18px; }
+  .nombre { left: 18px; right: 19px; top: 58px; height: 122px; } .nombre span { font-size: 165px; }
+  #capturas { left: 18px; right: 18px; top: var(--t); bottom: auto; place-items: start center; height: var(--h); }
+  #capturas img { width: min(100%, calc(var(--h) * var(--r))); }
+  nav { left: 18px; right: 18px; bottom: auto; top: calc(var(--t) + var(--h) + 12px); width: auto; grid-template-columns: repeat(4, auto); justify-content: space-between; }
+  nav button { font-size: 15px; font-stretch: 85%; }
+  .texto { left: 18px; right: 19px; bottom: 8px; width: auto; gap: 9px; } .frase { order: -1; font-size: 17px; } .linea { font-size: 24px; } .bajar { min-height: 60px; }
+  dialog { padding: 24px 18px 20px; } dialog[open] { gap: 22px; } .cerrar { top: 12px; right: 8px; }
+  .enorme, #v-credits .enorme { font-size: 110px; margin-right: 58px; }
+  ol { grid-template-columns: minmax(0, 1fr); gap: 18px; align-content: start; } ol li { display: grid; grid-template-columns: 54px minmax(0, 1fr); font-size: 18px; } ol li::before { font-size: 46px; font-stretch: 100%; }
+  #bibliotecas { grid-template-columns: minmax(0, 1fr); }
+}
+/* Celulares bajitos: lo que queda con las barras del navegador a la vista */
+@media (max-width: 760px) and (max-height: 770px) and (max-aspect-ratio: 1/1) {
+  html { --t: 138px; --h: 28vh; }
+  .nombre { top: 54px; height: 96px; } .nombre span { font-size: 130px; }
+  .linea { font-size: 20px; } .bajar { min-height: 52px; }
+}
+@media (max-width: 760px) and (max-height: 655px) and (max-aspect-ratio: 1/1) { html { --h: 25vh; } .texto { bottom: 2px; gap: 6px; } nav button { min-height: 40px; } }
+@media (max-width: 760px) and (max-height: 610px) and (max-aspect-ratio: 1/1) { .linea { display: none; } }
+/* Tablets paradas */
+@media (min-width: 700px) and (max-width: 1100px) and (min-height: 800px) and (max-aspect-ratio: 9/10) {
+  html { --t: 262px; --h: 42vh; }
+  .nombre { height: 192px; } .nombre span { font-size: 260px; }
+  nav button { font-size: 19px; font-stretch: 100%; } .linea { font-size: 32px; } .frase { font-size: 21px; }
+}
+/* Celular acostado o ventana muy baja */
+@media (max-height: 640px) and (min-aspect-ratio: 1/1) {
+  .linea { font-size: 20px; } .texto { gap: 10px; bottom: 12px; width: 250px; } .bajar { min-height: 48px; font-size: 17px; } .frase { font-size: 16px; }
+  .nombre { top: 60px; height: 22vh; } .nombre span { font-size: 27vh; }
+  nav { bottom: 12px; width: 176px; grid-template-columns: 1fr 1fr; } nav button { font-size: 14px; font-stretch: 85%; }
+  #capturas { left: 316px; right: 240px; bottom: 16px; }
+}
+@media (max-height: 440px) and (min-aspect-ratio: 1/1) { .frase, .req { display: none; } .arriba { top: 4px; } .nombre { top: 50px; } }
+@media (max-width: 800px) and (max-height: 640px) and (min-aspect-ratio: 1/1) {
+  .arriba { left: 20px; right: 20px; } .nombre { left: 20px; right: 21px; } .texto { left: 20px; width: 214px; } nav { right: 20px; width: 156px; }
+  #capturas { left: 250px; right: 192px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

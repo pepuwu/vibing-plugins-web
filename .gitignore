@@ -1,0 +1,7 @@
+# Solo se sube lo que usa la web
+.DS_Store
+_archivo/
+looks/
+assets/plugins/
+PROMPT.md
+CLAUDE-DESIGN-PROMPT.md
